@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#174638">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="युवा ग्राम सुरक्षा Live">
+<title>युवा ग्राम सुरक्षा Live</title>
+<link id="pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AE%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%20Live%22%2C%22short_name%22%3A%22%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE%20%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f6f4%22%2C%22theme_color%22%3A%22%23174638%22%7D">
+<style>
+:root{--green:#174638;--red:#a51f2b;--blue:#175b86;--bg:#f3f6f4;--ink:#17231e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:var(--ink);padding-bottom:84px}
+header{background:var(--green);color:white;padding:20px 18px 16px;border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:23px}
+header p{margin:4px 0 0;color:#d5eee2;font-size:13px}
+.install-pill{background:#ffffff24;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+main{max-width:580px;margin:auto;padding:14px}
+.card{background:white;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #132b1d10}
+h2{font-size:18px;margin:0 0 10px}
+h3{font-size:16px;margin:6px 0}
+.muted{color:#68756e;font-size:13px}
+button,.btn{border:0;border-radius:12px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.primary{background:var(--green);color:white}
+.danger{background:var(--red);color:white}
+.blue{background:var(--blue);color:white}
+.light{background:#eaf1ed;color:var(--green)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions button{min-height:106px;text-align:left;display:block}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}
+input,textarea,select{width:100%;border:1px solid #d6dfd9;border-radius:11px;padding:12px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.hidden{display:none!important}
+.note{background:#fff5df;border:1px solid #f1dfb4;padding:11px;border-radius:12px;font-size:12px;color:#684d16}
+.item{border:1px solid #e3eae5;border-radius:13px;padding:12px;margin:10px 0}
+.tag{display:inline-block;font-size:11px;padding:4px 9px;border-radius:99px;background:#edf3ef;color:#315b45;font-weight:700}
+.tag.alert{background:#fde8ea;color:#9b1c27}
+.item img{width:100%;border-radius:10px;margin-top:8px;max-height:210px;object-fit:cover}
+.helpline-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.helpline-box{border:1px solid #e3eae5;border-radius:12px;padding:10px;background:#fafcfb}
+.helpline-title{font-weight:700;font-size:14px}
+.helpline-num{font-size:12px;color:#55635c;margin:2px 0 8px}
+.mini-btns{display:flex;gap:6px}
+.mini-btns .btn,.mini-btns button{padding:8px 10px;font-size:12px;border-radius:9px;flex:1}
+.filters{display:flex;gap:6px;margin-bottom:10px}
+.filters button{flex:1;padding:8px;font-size:12px;background:#edf2ee;color:#234735}
+.filters button.active{background:var(--green);color:#fff}
+nav{display:flex;gap:6px;position:fixed;left:50%;transform:translateX(-50%);bottom:8px;width:calc(100% - 20px);max-width:560px;background:#fffffffa;padding:7px;border-radius:16px;box-shadow:0 4px 18px #0002;z-index:40}
+nav button{flex:1;padding:10px 4px;font-size:12px;background:#edf2ee;color:#234735;border-radius:11px}
+nav button.active{background:var(--green);color:white}
+.small{font-size:11px;color:#68756e}
+#sirenBanner{position:fixed;top:10px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:540px;background:#7e121d;color:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 8px 24px #0005;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#17231e;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:70;box-shadow:0 4px 16px #0004}
+</style>
+</head>
+<body>
+
+<div id="sirenBanner" class="hidden">
+  <div><strong>🚨 सायरन सुरू आहे (१२ सेकंद)</strong><div class="small" style="color:#ffd6da">आपत्कालीन अलर्ट आवाज</div></div>
+  <button class="light" onclick="stopAlertSound()">⏹ थांबवा</button>
+</div>
+<div id="toast" class="hidden"></div>
+
+<header>
+  <div>
+    <h1>युवा ग्राम सुरक्षा Live</h1>
+    <p>आपलं गाव • आपली जबाबदारी • <span style="color:#a7f3d0;font-weight:700">● LIVE READY</span></p>
+  </div>
+  <button id="installBtn" class="install-pill hidden" onclick="installPWA()">📲 ॲप इन्स्टॉल</button>
+</header>
+
+<main>
+  <section id="register" class="card">
+    <h2>नागरिक नोंदणी</h2>
+    <p class="muted">ॲप वापरण्यापूर्वी नाव आणि मोबाईल नंबर नोंदवा.</p>
+    <label>पूर्ण नाव</label>
+    <input id="name" placeholder="तुमचे पूर्ण नाव">
+    <label>मोबाईल नंबर</label>
+    <input id="phone" inputmode="numeric" maxlength="10" placeholder="१० अंकी मोबाईल नंबर">
+    <label class="row" style="font-weight:400;align-items:flex-start">
+      <input id="phoneConsent" type="checkbox" style="width:auto;margin-top:3px">
+      <span>आपत्कालीन अलर्टमध्ये माझा नंबर संपर्कासाठी दाखवण्यास संमती आहे.</span>
+    </label>
+    <div class="note" style="margin-top:10px">ही स्थानिक डेमो नोंदणी आहे. प्रत्यक्ष OTP किंवा सर्व्हर जोडलेला नाही.</div>
+    <button class="primary" style="width:100%;margin-top:13px" onclick="register()">नोंदणी जतन करा</button>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="card">
+      <div class="muted">नमस्कार,</div>
+      <h2 id="welcome" style="margin:3px 0">नागरिक</h2>
+      <div class="small">आपत्कालीन सूचना, हेल्पलाइन आणि गावाच्या विकासासाठी</div>
+    </div>
+
+    <div id="home" class="page">
+      <div class="actions">
+        <button class="danger" onclick="show('alertForm')">🚨<br>आपत्कालीन अलर्ट<br><span class="small" style="color:#ffe2e2">चोरी • अपघात • आग</span></button>
+        <button class="blue" onclick="show('issueForm')">📷<br>गावातील समस्या<br><span class="small" style="color:#dceeff">फोटो • वर्णन • GPS</span></button>
+      </div>
+      <button class="light" style="width:100%;margin:10px 0" onclick="show('mapPage')">🗺️ गावाचा Google Maps नकाशा पाहा</button>
+
+      <div class="card">
+        <h2>📞 तातडीचे हेल्पलाइन नंबर</h2>
+        <div class="helpline-grid">
+          <div class="helpline-box">
+            <div class="helpline-title">राष्ट्रीय आपत्कालीन</div>
+            <div class="helpline-num">112</div>
+            <div class="mini-btns">
+              <a class="btn primary" href="tel:112">कॉल</a>
+              <button class="light" onclick="copyNum('112')">कॉपी</button>
+            </div>
+          </div>
+          <div class="helpline-box">
+            <div class="helpline-title">पोलिस नियंत्रण</div>
+            <div class="helpline-num">100</div>
+            <div class="mini-btns">
+              <a class="btn primary" href="tel:100">कॉल</a>
+              <button class="light" onclick="copyNum('100')">कॉपी</button>
+            </div>
+          </div>
+          <div class="helpline-box">
+            <div class="helpline-title">अग्निशमन दल</div>
+            <div class="helpline-num">101</div>
+            <div class="mini-btns">
+              <a class="btn danger" href="tel:101">कॉल</a>
+              <button class="light" onclick="copyNum('101')">कॉपी</button>
+            </div>
+          </div>
+          <div class="helpline-box">
+            <div class="helpline-title">रुग्णवाहिका</div>
+            <div class="helpline-num">108</div>
+            <div class="mini-btns">
+              <a class="btn blue" href="tel:108">कॉल</a>
+              <button class="light" onclick="copyNum('108')">कॉपी</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h2 style="margin:0">अलीकडील नोंदी</h2>
+          <button class="light" style="padding:6px 10px;font-size:12px" onclick="clearAllRecords()">सर्व काढा</button>
+        </div>
+        <div class="filters">
+          <button id="f-all" class="active" onclick="setFilter('all')">सर्व</button>
+          <button id="f-alert" onclick="setFilter('alert')">अलर्ट</button>
+          <button id="f-issue" onclick="setFilter('issue')">समस्या</button>
+        </div>
+        <div id="feed"><p class="muted">अद्याप नोंदी नाहीत.</p></div>
+      </div>
+    </div>
+
+    <div id="alertForm" class="page hidden card">
+      <h2>🚨 आपत्कालीन अलर्ट</h2>
+      <div class="note" style="margin-bottom:10px">अलर्ट नोंदवल्यावर या डिव्हाइसवर १२ सेकंद सायरन वाजेल. इतर नागरिकांना सूचना पाठवण्यासाठी सर्व्हर आवश्यक आहे.</div>
+      <div class="row" style="margin-bottom:8px">
+        <button type="button" class="light" onclick="playAlertSound()">🔊 आवाज तपासून पाहा</button>
+        <button type="button" class="danger" onclick="stopAlertSound()">⏹ सायरन थांबवा</button>
+      </div>
+      <label>घटनेचा प्रकार</label>
+      <select id="atype">
+        <option>चोरी / घरफोडी</option>
+        <option>अपघात</option>
+        <option>आग</option>
+        <option>वैद्यकीय आपत्कालीन घटना</option>
+        <option>संशयास्पद हालचाल</option>
+        <option>इतर गंभीर घटना</option>
+      </select>
+      <label>घटनेचे वर्णन</label>
+      <textarea id="adesc" placeholder="काय घडले आहे ते स्पष्ट लिहा"></textarea>
+      <label>घटनास्थळ</label>
+      <input id="aloc" placeholder="ठिकाण / रस्त्याचे नाव">
+      <div class="row" style="margin-top:8px">
+        <button type="button" class="light" onclick="gps('aloc')">📍 सध्याचे GPS लोकेशन घ्या</button>
+        <button type="button" class="danger" onclick="attachEmergencyLiveGps()">📡 आपत्कालीन GPS जोडा व शेअर करा</button>
+      </div>
+      <div id="liveGpsBox" class="note hidden" style="margin-top:8px"></div>
+      <label>फोटो (ऐच्छिक)</label>
+      <input id="aphoto" type="file" accept="image/*">
+      <div class="note" style="margin-top:10px">तातडीचा धोका असल्यास <a href="tel:112">112</a> वर त्वरित कॉल करा.</div>
+      <button class="danger" style="width:100%;margin-top:12px" onclick="submitRecord('alert')">अलर्ट नोंदवा</button>
+      <button class="light" style="width:100%;margin-top:8px" onclick="show('home')">मागे</button>
+    </div>
+
+    <div id="issueForm" class="page hidden card">
+      <h2>🏗️ गावातील समस्या / विकासकाम</h2>
+      <label>समस्येचा प्रकार</label>
+      <select id="itype">
+        <option>रस्ता</option>
+        <option>पाणीपुरवठा</option>
+        <option>स्वच्छता / कचरा</option>
+        <option>पथदिवे</option>
+        <option>गटार</option>
+        <option>सार्वजनिक सुविधा</option>
+        <option>इतर विकासकाम</option>
+      </select>
+      <label>समस्येचे वर्णन</label>
+      <textarea id="idesc" placeholder="काय काम व्हायला हवे?"></textarea>
+      <label>ठिकाण</label>
+      <input id="iloc" placeholder="ठिकाण / परिसर">
+      <button class="light" style="margin-top:8px" onclick="gps('iloc')">📍 सध्याचे GPS लोकेशन घ्या</button>
+      <label>समस्येचा फोटो</label>
+      <input id="iphoto" type="file" accept="image/*">
+      <div class="note" style="margin-top:10px">या डेमोमध्ये समस्या मांडणाऱ्याचे नाव व नंबर पोस्टमध्ये दाखवले जात नाहीत.</div>
+      <button class="blue" style="width:100%;margin-top:12px" onclick="submitRecord('issue')">समस्या नोंदवा</button>
+      <button class="light" style="width:100%;margin-top:8px" onclick="show('home')">मागे</button>
+    </div>
+
+    <div id="mapPage" class="page hidden card">
+      <h2>🗺️ गावाचा नकाशा</h2>
+      <p class="muted">नागलवाडी, ता. कर्जत, जि. अहिल्यानगर यांचा Google Maps नकाशा.</p>
+      <div class="row" style="margin:10px 0">
+        <button class="primary" id="roadBtn" onclick="setMapMode('road')">🛣️ रस्ता</button>
+        <button class="light" id="satBtn" onclick="setMapMode('satellite')">🛰️ Satellite</button>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #d6dfd9">
+        <iframe id="villageMap" title="नागलवाडी Google Map" width="100%" height="340" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Nagalwadi%2C%20Karjat%2C%20Ahilyanagar%2C%20Maharashtra%2C%20India&output=embed"></iframe>
+      </div>
+      <a class="btn light" style="width:100%;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=Nagalwadi%2C%20Karjat%2C%20Ahilyanagar%2C%20Maharashtra%2C%20India" target="_blank" rel="noopener">Google Maps मध्ये उघडा ↗</a>
+      <button class="light" style="width:100%;margin-top:8px" onclick="show('home')">मागे</button>
+    </div>
+
+    <div id="profile" class="page hidden card">
+      <h2>माझे प्रोफाइल</h2>
+      <p id="profileText"></p>
+      <div class="note" style="margin-bottom:12px">
+        <strong>मोबाईलवर ॲपसारखे कसे वापरायचे?</strong><br>
+        • Android (Chrome): मेनू (⋮) → <em>Add to Home screen</em> / <em>Install app</em>.<br>
+        • iPhone (Safari): Share → <em>Add to Home Screen</em>.
+      </div>
+      <label>लाइव्ह लोकेशन सर्व्हर / Webhook URL (ऐच्छिक)</label>
+      <input id="syncUrl" placeholder="https://your-server.example.com/api/location">
+      <div class="row" style="margin-top:8px">
+        <button class="primary" onclick="saveSyncUrl()">URL जतन करा</button>
+        <button class="light" onclick="autoUploadLocation(true)">📡 आत्ताच अपलोड करा</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="light" onclick="exportAllData()">💾 सर्व डेटा बॅकअप (JSON)</button>
+        <label class="btn light" style="margin:0;cursor:pointer">📥 बॅकअप रिस्टोर<input type="file" accept="application/json" style="display:none" onchange="importAllData(event)"></label>
+      </div>
+      <div id="backupStats" class="small" style="margin-top:6px"></div>
+      <div id="syncStatus" class="small" style="margin-top:8px">ऑटो-अपलोड: तयार</div>
+      <button class="light" style="margin-top:12px" onclick="logout()">या डिव्हाइसवरून बाहेर पडा</button>
+    </div>
+
+    <nav>
+      <button class="active" data-page="home" onclick="show('home')">मुख्यपृष्ठ</button>
+      <button data-page="mapPage" onclick="show('mapPage')">नकाशा</button>
+      <button data-page="alertForm" onclick="show('alertForm')">अलर्ट</button>
+      <button data-page="issueForm" onclick="show('issueForm')">समस्या</button>
+      <button data-page="profile" onclick="show('profile')">प्रोफाइल</button>
+    </nav>
+  </section>
+</main>
+
+<script>
+const RECORDS_KEY='ygs_records_v1', USER_KEY='ygs_user_v1';
+let user=null, records=[], currentFilter='all', audioCtx=null, sirenTimer=null, deferredPrompt=null;
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  document.getElementById('installBtn').classList.remove('hidden');
+});
+function installPWA(){
+  if(!deferredPrompt){toast('ब्राउझर मेनूमधून Add to Home screen निवडा.');return}
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;document.getElementById('installBtn').classList.add('hidden')});
+}
+
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.remove('hidden');
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>el.classList.add('hidden'),2600);
+}
+
+function copyNum(num){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(num).then(()=>toast('नंबर कॉपी झाला: '+num)).catch(()=>fallbackCopy(num));
+  }else fallbackCopy(num);
+}
+function fallbackCopy(num){
+  const ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');toast('नंबर कॉपी झाला: '+num)}catch(e){toast('नंबर: '+num)}
+  ta.remove();
+}
+
+let currentMapQuery='Nagalwadi%2C%20Karjat%2C%20Ahilyanagar%2C%20Maharashtra%2C%20India';
+let currentMapMode='road';
+function setMapMode(mode, customQuery){
+  currentMapMode=mode||currentMapMode;
+  if(customQuery) currentMapQuery=encodeURIComponent(customQuery);
+  const suffix=currentMapMode==='satellite'?'&t=k':'';
+  document.getElementById('villageMap').src='https://www.google.com/maps?q='+currentMapQuery+suffix+'&output=embed';
+  const extLink=document.querySelector('#mapPage a[href*="google.com/maps"]');
+  if(extLink) extLink.href='https://www.google.com/maps/search/?api=1&query='+currentMapQuery;
+  document.getElementById('roadBtn').className=currentMapMode==='road'?'primary':'light';
+  document.getElementById('satBtn').className=currentMapMode==='satellite'?'primary':'light';
+}
+function openLiveMapInApp(coords, mapsUrl){
+  if(coords){
+    setMapMode(currentMapMode, coords);
+    show('mapPage');
+    toast('मॅपवर सध्याचे GPS लोकेशन दाखवले आहे.');
+  }else if(mapsUrl){
+    window.open(mapsUrl,'_blank','noopener');
+  }
+}
+
+function stopAlertSound(){
+  clearTimeout(sirenTimer);sirenTimer=null;
+  if(audioCtx){try{audioCtx.close()}catch(e){}audioCtx=null}
+  document.getElementById('sirenBanner').classList.add('hidden');
+}
+
+function playAlertSound(){
+  stopAlertSound();
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx){toast('या ब्राउझरमध्ये आवाज उपलब्ध नाही.');return}
+    audioCtx=new AudioCtx();
+    const master=audioCtx.createGain();
+    master.gain.setValueAtTime(0.85,audioCtx.currentTime);
+    master.connect(audioCtx.destination);
+    const duration=12,step=0.5;
+    for(let t=0;t<duration;t+=step){
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type='square';
+      osc.frequency.setValueAtTime((Math.floor(t/step)%2===0)?880:1175,audioCtx.currentTime+t);
+      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime+t);
+      gain.gain.exponentialRampToValueAtTime(0.8,audioCtx.currentTime+t+0.025);
+      gain.gain.setValueAtTime(0.8,audioCtx.currentTime+t+0.34);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+t+0.43);
+      osc.connect(gain);gain.connect(master);
+      osc.start(audioCtx.currentTime+t);osc.stop(audioCtx.currentTime+t+0.45);
+    }
+    document.getElementById('sirenBanner').classList.remove('hidden');
+    sirenTimer=setTimeout(stopAlertSound,duration*1000+250);
+  }catch(e){toast('आवाज सुरू झाला नाही. मीडिया आवाज तपासा.')}
+}
+
+function register(){
+  const n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.trim();
+  if(!n||!/^[6-9]\d{9}$/.test(p)){toast('कृपया नाव आणि योग्य १० अंकी मोबाईल नंबर भरा.');return}
+  user={name:n,phone:p,consent:document.getElementById('phoneConsent').checked};
+  localStorage.setItem(USER_KEY,JSON.stringify(user));
+  start();
+}
+
+function start(){
+  document.getElementById('register').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('welcome').textContent=user.name;
+  document.getElementById('profileText').textContent='नाव: '+user.name+' | मोबाईल: '+user.phone;
+  loadRecords();
+  loadSyncUrl();
+  render();
+  autoUploadLocation(false);
+}
+
+function show(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  if(id==='alertForm') autoUploadLocation(false);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function logout(){
+  stopAlertSound();
+  localStorage.removeItem(USER_KEY);
+  user=null;
+  location.reload();
+}
+
+function gps(id){
+  if(!navigator.geolocation){toast('या ब्राउझरमध्ये GPS उपलब्ध नाही.');return}
+  navigator.geolocation.getCurrentPosition(
+    pos=>{document.getElementById(id).value=pos.coords.latitude.toFixed(6)+', '+pos.coords.longitude.toFixed(6);toast('GPS लोकेशन मिळाले.')},
+    ()=>handleGpsDenied(id),
+    {enableHighAccuracy:true,timeout:12000}
+  );
+}
+
+function submitRecord(type){
+  const alertMode=type==='alert';
+  const desc=document.getElementById(alertMode?'adesc':'idesc').value.trim();
+  const loc=document.getElementById(alertMode?'aloc':'iloc').value.trim();
+  const kind=document.getElementById(alertMode?'atype':'itype').value;
+  const file=document.getElementById(alertMode?'aphoto':'iphoto').files[0];
+  if(!desc||!loc){toast('वर्णन आणि ठिकाण भरणे आवश्यक आहे.');return}
+  const rec={
+    id:Date.now()+'_'+Math.random().toString(36).slice(2,7),
+    type,kind,desc,loc,
+    person:alertMode?user.name:null,
+    phone:alertMode&&user.consent?user.phone:null,
+    coords:alertMode&&lastEmergencyCoords?lastEmergencyCoords.coords:null,
+    mapsUrl:alertMode&&lastEmergencyCoords?lastEmergencyCoords.mapsUrl:null,
+    createdAt:Date.now(),
+    timestampIso:new Date().toISOString(),
+    date:new Date().toLocaleString('mr-IN'),
+    photo:null
+  };
+  if(alertMode)playAlertSound();
+  if(file){
+    const r=new FileReader();
+    r.onload=()=>{rec.photo=r.result;save(rec)};
+    r.readAsDataURL(file);
+  }else save(rec);
+}
+
+function save(rec){
+  records.unshift(rec);
+  persistRecords();
+  render();
+  toast(rec.type==='alert'?'अलर्ट जतन झाला व १२ सेकंद सायरन सुरू आहे.':'समस्या जतन झाली.');
+  show('home');
+  ['adesc','aloc','idesc','iloc','aphoto','iphoto'].forEach(id=>{document.getElementById(id).value=''});
+}
+
+const RECORDS_BACKUP_KEY='ygs_records_backup_v1';
+let idb=null;
+function openIDB(){
+  return new Promise(resolve=>{
+    if(!('indexedDB' in window)) return resolve(null);
+    try{
+      const req=indexedDB.open('yuva_gram_suraksha_db',1);
+      req.onupgradeneeded=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains('store')) db.createObjectStore('store');
+      };
+      req.onsuccess=()=>{idb=req.result;resolve(idb)};
+      req.onerror=()=>resolve(null);
+    }catch(e){resolve(null)}
+  });
+}
+async function idbSet(key,val){
+  const db=idb||await openIDB();
+  if(!db) return;
+  try{
+    const tx=db.transaction('store','readwrite');
+    tx.objectStore('store').put(val,key);
+  }catch(e){}
+}
+async function idbGet(key){
+  const db=idb||await openIDB();
+  if(!db) return null;
+  return new Promise(resolve=>{
+    try{
+      const tx=db.transaction('store','readonly');
+      const req=tx.objectStore('store').get(key);
+      req.onsuccess=()=>resolve(req.result||null);
+      req.onerror=()=>resolve(null);
+    }catch(e){resolve(null)}
+  });
+}
+function persistRecords(){
+  const raw=JSON.stringify(records);
+  let saved=false;
+  try{localStorage.setItem(RECORDS_KEY,raw);saved=true}catch(e){}
+  try{localStorage.setItem(RECORDS_BACKUP_KEY,raw);saved=true}catch(e){}
+  if(!saved){
+    const withoutPhotos=records.map(r=>({...r,photo:null}));
+    const rawLight=JSON.stringify(withoutPhotos);
+    try{localStorage.setItem(RECORDS_KEY,rawLight);localStorage.setItem(RECORDS_BACKUP_KEY,rawLight);toast('स्टोरेज मर्यादेमुळे फोटोशिवाय नोंद जतन झाली.')}catch(_){}
+  }
+  idbSet(RECORDS_KEY,records);
+  updateBackupStats();
+}
+function loadRecords(){
+  let loaded=[];
+  try{loaded=JSON.parse(localStorage.getItem(RECORDS_KEY))||[]}catch(e){loaded=[]}
+  if(!loaded.length){
+    try{loaded=JSON.parse(localStorage.getItem(RECORDS_BACKUP_KEY))||[]}catch(e){loaded=[]}
+  }
+  records=Array.isArray(loaded)?loaded:[];
+  idbGet(RECORDS_KEY).then(dbRecs=>{
+    if(Array.isArray(dbRecs) && dbRecs.length > records.length){
+      records=dbRecs;
+      try{localStorage.setItem(RECORDS_KEY,JSON.stringify(records))}catch(e){}
+      render();
+      updateBackupStats();
+    }
+  });
+  updateBackupStats();
+}
+function updateBackupStats(){
+  const el=document.getElementById('backupStats');
+  if(!el) return;
+  const alerts=records.filter(r=>r.type==='alert').length;
+  const issues=records.filter(r=>r.type==='issue').length;
+  el.textContent='जतन केलेला डेटा: एकूण '+records.length+' नोंदी (अलर्ट: '+alerts+', समस्या: '+issues+')';
+}
+function exportAllData(){
+  const bundle={
+    app:'युवा ग्राम सुरक्षा Live',
+    exportedAt:new Date().toISOString(),
+    user,
+    records,
+    geoQueue:JSON.parse(localStorage.getItem('ygs_geo_queue_v1')||'[]')
+  };
+  const blob=new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='yuva_gram_suraksha_backup_'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('डेटा बॅकअप फाइल डाउनलोड झाली.');
+}
+function importAllData(ev){
+  const file=ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const data=JSON.parse(reader.result);
+      if(Array.isArray(data.records)){
+        const map=new Map();
+        [...data.records,...records].forEach(r=>{if(r && r.id) map.set(r.id,r)});
+        records=Array.from(map.values()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+        persistRecords();
+        render();
+        toast('बॅकअपमधील '+data.records.length+' नोंदी रिस्टोर झाल्या.');
+      }else{
+        toast('अवैध बॅकअप फाइल.');
+      }
+    }catch(e){toast('बॅकअप वाचता आला नाही.')}
+  };
+  reader.readAsText(file);
+}
+
+function deleteRecord(id){
+  records=records.filter(r=>r.id!==id);
+  persistRecords();
+  render();
+  toast('नोंद काढली.');
+}
+
+function clearAllRecords(){
+  if(!records.length)return;
+  if(!confirm('सर्व नोंदी कायमच्या काढायच्या आहेत का?'))return;
+  records=[];
+  persistRecords();
+  render();
+  toast('सर्व नोंदी काढल्या.');
+}
+
+function setFilter(f){
+  currentFilter=f;
+  ['all','alert','issue'].forEach(k=>document.getElementById('f-'+k).classList.toggle('active',k===f));
+  render();
+}
+
+function render(){
+  const f=document.getElementById('feed');
+  const list=currentFilter==='all'?records:records.filter(r=>r.type===currentFilter);
+  if(!list.length){f.innerHTML='<p class="muted">अद्याप नोंदी नाहीत.</p>';return}
+  f.innerHTML=list.map(r=>`
+    <div class="item">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span class="tag ${r.type==='alert'?'alert':''}">${r.type==='alert'?'आपत्कालीन अलर्ट':'गावातील समस्या'}</span>
+        <button class="light" style="padding:4px 9px;font-size:11px" onclick="deleteRecord('${r.id}')">काढा</button>
+      </div>
+      <h3>${esc(r.kind)}</h3>
+      <p>${esc(r.desc)}</p>
+      <p class="muted">📍 ${esc(r.loc)}<br>🕒 नोंद केल्याची वेळ: ${esc(r.date)}</p>
+      ${r.type==='alert'?`
+        <p><strong>अलर्ट देणारे:</strong> ${esc(r.person)}</p>
+        ${r.mapsUrl?`<p><button class="light" style="padding:7px 11px;font-size:12px" onclick="openLiveMapInApp('${esc(r.coords||r.loc)}','${esc(r.mapsUrl)}')">🗺️ मॅपवर पाहा</button> <a class="btn light" style="padding:7px 11px;font-size:12px" href="${esc(r.mapsUrl)}" target="_blank" rel="noopener">Maps ↗</a> <button class="light" style="padding:7px 11px;font-size:12px" onclick="shareRecordLocation('${r.id}')">📤 पाठवा</button></p>`:''}
+        ${r.phone?`<div class="mini-btns" style="max-width:240px;margin-top:6px"><a class="btn primary" href="tel:${esc(r.phone)}">📞 कॉल</a><button class="light" onclick="copyNum('${esc(r.phone)}')">📋 कॉपी</button></div>`:''}
+      `:'<p class="muted">नोंदकर्त्याची ओळख गोपनीय</p>'}
+      ${r.photo?`<img src="${r.photo}" alt="फोटो">`:''}
+    </div>
+  `).join('');
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+try{user=JSON.parse(localStorage.getItem(USER_KEY));if(user)start()}catch(e){}
+
+let lastEmergencyCoords=null;
+function buildEmergencyMessage(kind,desc,loc,coords,mapsUrl){
+  const uName=(user&&user.name)||'नागरिक';
+  const uPhone=(user&&user.phone)?user.phone:'';
+  return `🚨 युवा ग्राम सुरक्षा - आपत्कालीन अलर्ट!\nप्रकार: ${kind}\nवर्णन: ${desc||'तातडीची मदत आवश्यक'}\nठिकाण: ${loc||'अज्ञात'}\nGPS: ${coords}\nलाईव्ह नकाशा: ${mapsUrl}${uPhone?`\nसंपर्क (${uName}): ${uPhone}`:''}`;
+}
+function attachEmergencyLiveGps(){
+  if(!navigator.geolocation){toast('या ब्राउझरमध्ये GPS उपलब्ध नाही.');return}
+  toast('लाईव्ह GPS लोकेशन घेत आहे...');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude.toFixed(6),lng=pos.coords.longitude.toFixed(6);
+    const coords=`${lat}, ${lng}`;
+    const mapsUrl=`https://www.google.com/maps?q=${lat},${lng}`;
+    lastEmergencyCoords={lat,lng,coords,mapsUrl,acc:Math.round(pos.coords.accuracy||0)};
+    const locInput=document.getElementById('aloc');
+    locInput.value=coords;
+    setMapMode(currentMapMode, coords);
+    const box=document.getElementById('liveGpsBox');
+    box.classList.remove('hidden');
+    box.innerHTML=`<strong>📡 लाईव्ह GPS जोडले गेले:</strong> ${coords} (±${lastEmergencyCoords.acc}m)<div class="mini-btns" style="margin-top:8px"><button type="button" class="primary" onclick="openLiveMapInApp('${coords}','${mapsUrl}')">🗺️ ॲपमधील मॅपवर पाहा</button><a class="btn light" href="${mapsUrl}" target="_blank" rel="noopener">Google Maps ↗</a></div><div class="mini-btns" style="margin-top:6px"><button type="button" class="danger" onclick="shareCurrentEmergencyGps()">📤 गावकऱ्यांना पाठवा</button><button type="button" class="light" onclick="copyNum('${mapsUrl}')">📋 लिंक कॉपी</button></div>`;
+    toast('लाईव्ह GPS जोडले गेले; मॅप अपडेट केला आहे.');
+  },()=>handleEmergencyGpsDenied(),{enableHighAccuracy:true,timeout:12000});
+}
+function shareCurrentEmergencyGps(){
+  if(!lastEmergencyCoords){toast('आधी आपत्कालीन GPS जोडा.');return}
+  const kind=document.getElementById('atype').value;
+  const desc=document.getElementById('adesc').value.trim();
+  const loc=document.getElementById('aloc').value.trim()||lastEmergencyCoords.coords;
+  const msg=buildEmergencyMessage(kind,desc,loc,lastEmergencyCoords.coords,lastEmergencyCoords.mapsUrl);
+  dispatchToVillagers(msg,lastEmergencyCoords.mapsUrl);
+}
+function shareRecordLocation(id){
+  const r=records.find(x=>x.id===id);
+  if(!r||!r.mapsUrl)return;
+  const msg=buildEmergencyMessage(r.kind,r.desc,r.loc,r.coords||r.loc,r.mapsUrl);
+  dispatchToVillagers(msg,r.mapsUrl);
+}
+function dispatchToVillagers(msg,mapsUrl){
+  if(navigator.share){
+    navigator.share({title:'युवा ग्राम सुरक्षा — आपत्कालीन GPS',text:msg,url:mapsUrl}).catch(()=>{});
+  }
+  copyNum(msg);
+  const waUrl='https://wa.me/?text='+encodeURIComponent(msg);
+  window.open(waUrl,'_blank','noopener');
+  toast('संदेश कॉपी झाला; WhatsApp/Share मधून गावाच्या ग्रुपवर पाठवा.');
+}
+
+
+function handleGpsDenied(id){
+  toast('Location परवानगी मिळाली नाही; नागलवाडी लोकेशन जोडले आहे.');
+  const fallback='18.55, 75.05';
+  const el=document.getElementById(id);
+  if(el && !el.value.trim()) el.value='नागलवाडी, ता. कर्जत ('+fallback+')';
+  setMapMode(currentMapMode,'Nagalwadi, Karjat, Ahilyanagar, Maharashtra, India');
+}
+function handleEmergencyGpsDenied(){
+  toast('GPS परवानगी मिळाली नाही; मॅपवर जाऊन ठिकाण तपासा.');
+  const box=document.getElementById('liveGpsBox');
+  box.classList.remove('hidden');
+  box.innerHTML='<strong>⚠️ GPS परवानगी मिळाली नाही.</strong> HTTPS लिंकवर उघडून Location Allow करा किंवा मॅपवर जा.<div class="mini-btns" style="margin-top:8px"><button type="button" class="primary" onclick="show(\'mapPage\')">🗺️ मॅप उघडा</button><button type="button" class="light" onclick="attachEmergencyLiveGps()">🔄 पुन्हा प्रयत्न</button></div>';
+}
+
+
+const SYNC_URL_KEY='ygs_sync_url_v1', GEO_QUEUE_KEY='ygs_geo_queue_v1';
+let syncUrl='';
+function loadSyncUrl(){
+  try{syncUrl=localStorage.getItem(SYNC_URL_KEY)||''}catch(e){syncUrl=''}
+  const el=document.getElementById('syncUrl');
+  if(el) el.value=syncUrl;
+  updateSyncStatus(syncUrl?'सर्व्हर जोडलेला आहे':'स्थानिक क्यू (Offline/Demo)');
+}
+function saveSyncUrl(){
+  const el=document.getElementById('syncUrl');
+  syncUrl=(el?el.value:'').trim();
+  try{localStorage.setItem(SYNC_URL_KEY,syncUrl)}catch(e){}
+  updateSyncStatus(syncUrl?'URL जतन केला: '+syncUrl:'स्थानिक क्यू मोड');
+  toast('Sync URL जतन झाला.');
+}
+function updateSyncStatus(msg){
+  const el=document.getElementById('syncStatus');
+  if(el) el.textContent='ऑटो-अपलोड: '+msg;
+}
+function autoUploadLocation(showToast){
+  if(!navigator.geolocation){if(showToast)toast('GPS उपलब्ध नाही.');return}
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=Number(pos.coords.latitude.toFixed(6));
+    const lng=Number(pos.coords.longitude.toFixed(6));
+    const coords=lat+', '+lng;
+    const mapsUrl='https://www.google.com/maps?q='+lat+','+lng;
+    lastEmergencyCoords={lat:String(lat),lng:String(lng),coords,mapsUrl,acc:Math.round(pos.coords.accuracy||0)};
+    const aloc=document.getElementById('aloc');
+    if(aloc && !aloc.value.trim()) aloc.value=coords;
+    setMapMode(currentMapMode, coords);
+    const payload={
+      app:'युवा ग्राम सुरक्षा Live',
+      user:user?{name:user.name,phone:user.consent?user.phone:null}:null,
+      lat,lng,coords,mapsUrl,accuracy:lastEmergencyCoords.acc,
+      time:new Date().toISOString()
+    };
+    let queue=[];
+    try{queue=JSON.parse(localStorage.getItem(GEO_QUEUE_KEY))||[]}catch(e){queue=[]}
+    queue.unshift(payload);
+    queue=queue.slice(0,50);
+    try{localStorage.setItem(GEO_QUEUE_KEY,JSON.stringify(queue))}catch(e){}
+    if(syncUrl && /^https?:\/\//i.test(syncUrl)){
+      fetch(syncUrl,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload),
+        keepalive:true
+      }).then(()=>{
+        updateSyncStatus('सर्व्हरवर अपलोड झाले ('+new Date().toLocaleTimeString('mr-IN')+')');
+        if(showToast) toast('लोकेशन सर्व्हरवर ऑटोमॅटिक अपलोड झाले.');
+      }).catch(()=>{
+        updateSyncStatus('ऑफलाइन क्यूमध्ये जतन ('+queue.length+')');
+        if(showToast) toast('सर्व्हर पोहोचला नाही; लोकेशन क्यूमध्ये जतन केले.');
+      });
+    }else{
+      updateSyncStatus('ऑटो-कॅप्चर व क्यूमध्ये जतन ('+queue.length+')');
+      if(showToast) toast('लोकेशन ऑटोमॅटिक कॅप्चर व जतन झाले.');
+    }
+  },()=>{
+    updateSyncStatus('Location परवानगी प्रलंबित / नाकारली');
+    if(showToast) handleEmergencyGpsDenied();
+  },{enableHighAccuracy:true,timeout:10000,maximumAge:30000});
+}
+
+</script>
+</body>
+</html>
