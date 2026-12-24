@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="युवा ग्राम सुरक्षा Live">
-<title>युवा ग्राम सुरक्षा Live</title>
-<link <link rel="manifest" href="/YUVA-GRAM-SURAKSHA-/manifest.json">
+<title>युवा ग्राम सुरक्षा Live</title
+<link rel="manifest" href="/YUVA-GRAM-SURAKSHA-/manifest.json">
   
 <style>
 :root{--green:#174638;--red:#a51f2b;--blue:#175b86;--bg:#f3f6f4;--ink:#17231e}
@@ -229,24 +229,18 @@ nav button.active{background:var(--green);color:white}
     <div id="profile" class="page hidden card">
       <h2>माझे प्रोफाइल</h2>
       <p id="profileText"></p>
-      <div class="note" style="margin-bottom:12px">
-        <strong>मोबाईलवर ॲपसारखे कसे वापरायचे?</strong><br>
-        • Android (Chrome): मेनू (⋮) → <em>Add to Home screen</em> / <em>Install app</em>.<br>
-        • iPhone (Safari): Share → <em>Add to Home Screen</em>.
-      </div>
-      <label>लाइव्ह लोकेशन सर्व्हर / Webhook URL (ऐच्छिक)</label>
-      <input id="syncUrl" placeholder="https://your-server.example.com/api/location">
-      <div class="row" style="margin-top:8px">
-        <button class="primary" onclick="saveSyncUrl()">URL जतन करा</button>
-        <button class="light" onclick="autoUploadLocation(true)">📡 आत्ताच अपलोड करा</button>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button class="light" onclick="exportAllData()">💾 सर्व डेटा बॅकअप (JSON)</button>
-        <label class="btn light" style="margin:0;cursor:pointer">📥 बॅकअप रिस्टोर<input type="file" accept="application/json" style="display:none" onchange="importAllData(event)"></label>
-      </div>
-      <div id="backupStats" class="small" style="margin-top:6px"></div>
-      <div id="syncStatus" class="small" style="margin-top:8px">ऑटो-अपलोड: तयार</div>
-      <button class="light" style="margin-top:12px" onclick="logout()">या डिव्हाइसवरून बाहेर पडा</button>
+      <div style="margin:12px 0; padding:12px; border:1px solid #d9e2ec; border-radius:12px; background:#f8fafc;">
+  <div style="display:flex; align-items:center; gap:12px;">
+    <img id="profilePhotoPreview" alt="प्रोफाइल फोटो" style="width:72px; height:72px; border-radius:50%; object-fit:cover; background:#e5e7eb; border:2px solid #174638;">
+    <div>
+      <div style="font-weight:700; margin-bottom:6px;">प्रोफाइल फोटो</div>
+      <input id="profilePhotoInput" type="file" accept="image/*">
+    </div>
+  </div>
+</div>
+
+<button type="button" class="danger" style="width:100%; margin-top:10px;" onclick="logout()">लॉगआउट</button>
+
     </div>
 
     <nav>
