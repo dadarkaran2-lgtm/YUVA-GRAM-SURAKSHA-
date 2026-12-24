@@ -744,13 +744,13 @@ function autoUploadLocation(showToast){
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const photoInput = document.getElementById("loginPhotoInput");
+    const profilePhotoInput  = document.getElementById("loginPhotoInput");
     if (photoInput) {
       photoInput.addEventListener("change", async (e) => {
         const file = e.target.files?.[0];
         if (!file) return;
         tempPhotoData = await compressImageToDataURL(file);
-        const prev = document.getElementById("loginPhotoPreview");
+        const prev = document.getElementById("profilePhotoPreview");
         prev.src = tempPhotoData;
         prev.style.display = "block";
       });
@@ -785,7 +785,7 @@ function autoUploadLocation(showToast){
     document.getElementById("loginName").value = p.name || "";
     document.getElementById("loginPhone").value = p.phone || "";
     tempPhotoData = p.photo || "";
-    const prev = document.getElementById("loginPhotoPreview");
+    const prev = document.getElementById("profilePhotoPreview");
     if (p.photo) {
       prev.src = p.photo;
       prev.style.display = "block";
