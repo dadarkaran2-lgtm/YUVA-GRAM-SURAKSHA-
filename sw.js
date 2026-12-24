@@ -1,4 +1,4 @@
-const CACHE_NAME = "yuva-gram-suraksha-v8";
+const CACHE_NAME = "yuva-gram-suraksha-v9"
 const ASSETS = [
   "/YUVA-GRAM-SURAKSHA-/",
   "/YUVA-GRAM-SURAKSHA-/index.html",
