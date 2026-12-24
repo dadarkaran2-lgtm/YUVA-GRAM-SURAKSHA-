@@ -1,8 +1,8 @@
 {
   "name": "युवा ग्राम सुरक्षा Live",
   "short_name": "युवा ग्राम सुरक्षा",
-  "start_url": "/YUVA-GRAM-SURAKSHA-/",
-  "scope": "/YUVA-GRAM-SURAKSHA-/",
+  "start_url":"./YUVA-GRAM-SURAKSHA-/"
+  "scope": "./YUVA-GRAM-SURAKSHA-/",
   "display": "standalone",
   "background_color": "#f3f6f4",
   "theme_color": "#174638",
