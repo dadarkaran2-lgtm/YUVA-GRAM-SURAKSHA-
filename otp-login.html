@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yuva Gram Suraksha - OTP Login</title>
+</head>
+<body>
+  <h3>मोबाइल OTP लॉगिन</h3>
+
+  <!-- Step A: Mobile number -->
+  <input id="phone" type="tel" placeholder="+919876543210" />
+  <button id="send-btn" type="button">OTP पाठवा</button>
+
+  <!-- Step B: reCAPTCHA box -->
+  <div id="recaptcha-box" style="margin-top: 12px;"></div>
+
+  <!-- Step C: OTP input -->
+  <div style="margin-top: 12px;">
+    <input id="otp" type="text" placeholder="6-अंकी OTP" />
+    <button id="verify-btn" type="button">Verify करा</button>
+  </div>
+
+  <p id="msg"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCyEth_mRUVE2NdkOV5iqsFrmVLQY8pHqg",
+      authDomain: "yuva-gram-suraksha-4e69
