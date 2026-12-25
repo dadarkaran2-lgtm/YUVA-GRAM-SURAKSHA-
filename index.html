@@ -231,7 +231,47 @@
       <div class="note" style="margin-top:10px;">ही स्थानिक डेमो नोंदणी आहे. प्रत्यक्ष OTP किंवा सर्व्हर जोडलेला नाही.</div>
       <button class="primary" style="width:100%; margin-top:13px;" onclick="register()">नोंदणी करून आत चला</button>
     <a href="./otp-login.html" style="display:block;text-align:center;margin-top:10px;padding:12px;background:#14532d;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;">OTP लॉगिन पेज उघडा</a>
-    </section>
+    </section> 
+<div id="otp-box" style="margin-top:16px;padding:14px;border:1px solid #d1d5db;border-radius:12px;background:#fff;">
+  <h3 style="margin:0 0 8px;">थेट OTP लॉगिन</h3>
+  <input id="otp-phone" type="tel" value="+91" style="width:100%;padding:10px;margin-bottom:8px;">
+  <div id="otp-recaptcha" style="margin-bottom:8px;"></div>
+  <button id="otp-send" type="button" style="width:100%;padding:10px;background:#14532d;color:#fff;border:0;border-radius:8px;">OTP पाठवा</button>
+  <input id="otp-code" type="text" placeholder="6-अंकी OTP" style="width:100%;padding:10px;margin:8px 0;">
+  <button id="otp-verify" type="button" style="width:100%;padding:10px;background:#166534;color:#fff;border:0;border-radius:8px;">Verify करा</button>
+  <p id="otp-msg" style="margin-top:8px;"></p>
+</div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+  const auth = getAuth(initializeApp({
+    apiKey: "AIzaSyCyEth_mRUVE2NdkOV5iqsFrmVLQY8pHqg",
+    authDomain: "yuva-gram-suraksha-4e692.firebaseapp.com",
+    projectId: "yuva-gram-suraksha-4e692",
+    storageBucket: "yuva-gram-suraksha-4e692.firebasestorage.app",
+    messagingSenderId: "649620382320",
+    appId: "1:649620382320:web:a582cc85a1a31248b0cab5",
+    measurementId: "G-ENMXLLWFL9",
+  }));
+
+  const verifier = new RecaptchaVerifier(auth, "otp-recaptcha", { size: "normal" });
+  const msg = document.getElementById("otp-msg");
+
+  document.getElementById("otp-send").onclick = async () => {
+    try {
+      window.otpResult = await signInWithPhoneNumber(auth, document.getElementById("otp-phone").value.trim(), verifier);
+      msg.textContent = "OTP पाठवला आहे.";
+    } catch (e) { msg.textContent = e.message; }
+  };
+
+  document.getElementById("otp-verify").onclick = async () => {
+    try {
+      const r = await window.otpResult.confirm(document.getElementById("otp-code").value.trim());
+      msg.textContent = "Login यशस्वी! UID: " + r.user.uid;
+    } catch (e) { msg.textContent = e.message; }
+  };
+</script>
 
     <section id="app" class="hidden">
       <div class="card">
