@@ -3,25 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuva Gram Suraksha - OTP Login</title>
+  <title>युवा ग्राम सुरक्षा — OTP लॉगिन</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --primary: #14532d;
+      --primary-hover: #166534;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --err-bg: #fee2e2;
+      --err-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--ok-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .sub {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #e5e7eb;
+      color: #111827;
+      margin-top: 10px;
+    }
+
+    .recaptcha-wrap {
+      margin: 14px 0;
+      display: flex;
+      justify-content: center;
+      min-height: 78px;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      display: none;
+      word-break: break-word;
+    }
+
+    .status.show { display: block; }
+    .status.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status.err { background: var(--err-bg); color: var(--err-text); }
+
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-  <h3>मोबाइल OTP लॉगिन</h3>
+  <main class="card">
+    <span class="badge">युवा ग्राम सुरक्षा</span>
+    <h1>मोबाइल OTP लॉगिन</h1>
+    <p class="sub">भारतातील नंबरसाठी (`+91`) सुरक्षित पडताळणी</p>
 
-  <!-- Step A: Mobile number -->
-  <input id="phone" type="tel" placeholder="+919876543210" />
-  <button id="send-btn" type="button">OTP पाठवा</button>
+    <div id="step-phone">
+      <label for="phone">मोबाइल नंबर</label>
+      <input id="phone" type="tel" value="+91" placeholder="+919876543210" autocomplete="tel" />
 
-  <!-- Step B: reCAPTCHA box -->
-  <div id="recaptcha-box" style="margin-top: 12px;"></div>
+      <div class="recaptcha-wrap">
+        <div id="recaptcha-box"></div>
+      </div>
 
-  <!-- Step C: OTP input -->
-  <div style="margin-top: 12px;">
-    <input id="otp" type="text" placeholder="6-अंकी OTP" />
-    <button id="verify-btn" type="button">Verify करा</button>
-  </div>
+      <button id="send-btn" type="button">OTP पाठवा</button>
+    </div>
 
-  <p id="msg"></p>
+    <div id="step-otp" class="hidden">
+      <label for="otp">६-अंकी OTP</label>
+      <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+      <button id="verify-btn" type="button">Verify करा</button>
+      <button id="back-btn" type="button" class="secondary">नंबर बदला</button>
+    </div>
+
+    <div id="logged-in" class="hidden">
+      <button id="logout-btn" type="button" class="secondary">Logout करा</button>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -29,6 +175,8 @@
       getAuth,
       RecaptchaVerifier,
       signInWithPhoneNumber,
+      signOut,
+      onAuthStateChanged,
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
     const firebaseConfig = {
@@ -43,38 +191,95 @@
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
-    const msg = document.getElementById("msg");
 
-    // reCAPTCHA तयार करा
-    const verifier = new RecaptchaVerifier(auth, "recaptcha-box", {
+    const phoneInput = document.getElementById("phone");
+    const otpInput = document.getElementById("otp");
+    const sendBtn = document.getElementById("send-btn");
+    const verifyBtn = document.getElementById("verify-btn");
+    const backBtn = document.getElementById("back-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const stepPhone = document.getElementById("step-phone");
+    const stepOtp = document.getElementById("step-otp");
+    const loggedInBox = document.getElementById("logged-in");
+    const statusBox = document.getElementById("status");
+
+    let confirmationResult = null;
+
+    function setStatus(text, type = "ok") {
+      statusBox.textContent = text;
+      statusBox.className = `status show ${type}`;
+    }
+
+    const recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-box", {
       size: "normal",
     });
+    recaptchaVerifier.render().catch(() => {});
 
-    // OTP पाठवा
-    document.getElementById("send-btn").addEventListener("click", async () => {
-      const phone = document.getElementById("phone").value.trim();
-      msg.textContent = "OTP पाठवत आहे...";
+    sendBtn.addEventListener("click", async () => {
+      const phone = phoneInput.value.trim();
+      if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+        setStatus("कृपया देश कोडसह योग्य नंबर टाका (उदा. +919876543210).", "err");
+        return;
+      }
+
+      sendBtn.disabled = true;
+      setStatus("OTP पाठवत आहे...", "ok");
+
       try {
-        window.confirmationResult = await signInWithPhoneNumber(
-          auth,
-          phone,
-          verifier
-        );
-        msg.textContent = "OTP पाठवला आहे. खाली टाका.";
-      } catch (e) {
-        msg.textContent = "Error: " + e.message;
+        confirmationResult = await signInWithPhoneNumber(auth, phone, recaptchaVerifier);
+        stepPhone.classList.add("hidden");
+        stepOtp.classList.remove("hidden");
+        setStatus("OTP पाठवला आहे. खाली ६ अंक टाका.", "ok");
+      } catch (err) {
+        setStatus("Error: " + (err?.message || err), "err");
+      } finally {
+        sendBtn.disabled = false;
       }
     });
 
-    // OTP verify करा
-    document.getElementById("verify-btn").addEventListener("click", async () => {
-      const code = document.getElementById("otp").value.trim();
-      msg.textContent = "तपासत आहे...";
+    verifyBtn.addEventListener("click", async () => {
+      const code = otpInput.value.trim();
+      if (!confirmationResult || code.length < 4) {
+        setStatus("कृपया योग्य OTP टाका.", "err");
+        return;
+      }
+
+      verifyBtn.disabled = true;
+      setStatus("OTP तपासत आहे...", "ok");
+
       try {
-        const result = await window.confirmationResult.confirm(code);
-        msg.textContent = "Login यशस्वी! User UID: " + result.user.uid;
-      } catch (e) {
-        msg.textContent = "OTP चुकीचा आहे: " + e.message;
+        const cred = await confirmationResult.confirm(code);
+        setStatus(`लॉगिन यशस्वी! फोन: ${cred.user.phoneNumber || ""}`, "ok");
+      } catch (err) {
+        setStatus("OTP पडताळणी अयशस्वी: " + (err?.message || err), "err");
+      } finally {
+        verifyBtn.disabled = false;
+      }
+    });
+
+    backBtn.addEventListener("click", () => {
+      confirmationResult = null;
+      otpInput.value = "";
+      stepOtp.classList.add("hidden");
+      stepPhone.classList.remove("hidden");
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+      confirmationResult = null;
+      otpInput.value = "";
+      stepOtp.classList.add("hidden");
+      loggedInBox.classList.add("hidden");
+      stepPhone.classList.remove("hidden");
+      setStatus("Logout झाले.", "ok");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        stepPhone.classList.add("hidden");
+        stepOtp.classList.add("hidden");
+        loggedInBox.classList.remove("hidden");
+        setStatus(`लॉगिन सुरू आहे — UID: ${user.uid}`, "ok");
       }
     });
   </script>
