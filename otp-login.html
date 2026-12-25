@@ -33,4 +33,50 @@
 
     const firebaseConfig = {
       apiKey: "AIzaSyCyEth_mRUVE2NdkOV5iqsFrmVLQY8pHqg",
-      authDomain: "yuva-gram-suraksha-4e69
+      authDomain: "yuva-gram-suraksha-4e692.firebaseapp.com",
+      projectId: "yuva-gram-suraksha-4e692",
+      storageBucket: "yuva-gram-suraksha-4e692.firebasestorage.app",
+      messagingSenderId: "649620382320",
+      appId: "1:649620382320:web:a582cc85a1a31248b0cab5",
+      measurementId: "G-ENMXLLWFL9",
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const msg = document.getElementById("msg");
+
+    // reCAPTCHA तयार करा
+    const verifier = new RecaptchaVerifier(auth, "recaptcha-box", {
+      size: "normal",
+    });
+
+    // OTP पाठवा
+    document.getElementById("send-btn").addEventListener("click", async () => {
+      const phone = document.getElementById("phone").value.trim();
+      msg.textContent = "OTP पाठवत आहे...";
+      try {
+        window.confirmationResult = await signInWithPhoneNumber(
+          auth,
+          phone,
+          verifier
+        );
+        msg.textContent = "OTP पाठवला आहे. खाली टाका.";
+      } catch (e) {
+        msg.textContent = "Error: " + e.message;
+      }
+    });
+
+    // OTP verify करा
+    document.getElementById("verify-btn").addEventListener("click", async () => {
+      const code = document.getElementById("otp").value.trim();
+      msg.textContent = "तपासत आहे...";
+      try {
+        const result = await window.confirmationResult.confirm(code);
+        msg.textContent = "Login यशस्वी! User UID: " + result.user.uid;
+      } catch (e) {
+        msg.textContent = "OTP चुकीचा आहे: " + e.message;
+      }
+    });
+  </script>
+</body>
+</html>
